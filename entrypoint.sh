@@ -27,10 +27,9 @@ chmod 700 "${ASKPASS_FILE}"
 export GIT_ASKPASS="${ASKPASS_FILE}"
 export GIT_TERMINAL_PROMPT=0
 
-git_auth() { git -c "http.extraheader=AUTHORIZATION: bearer ${GITHUB_TOKEN}" "$@"; }
 if [[ ! -d "${REPO_DIR}/.git" ]]; then
   mkdir -p "$(dirname "${REPO_DIR}")"
-  git_auth clone "${REPO_URL}" "${REPO_DIR}"
+  git clone "${REPO_URL}" "${REPO_DIR}"
 else
   git -C "${REPO_DIR}" remote set-url origin "${REPO_URL}"
 fi
